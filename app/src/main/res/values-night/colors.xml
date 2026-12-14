@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="pink_primary">#F06292</color>
+    <color name="pink_dark">#C2185B</color>
+    <color name="pink_light">#1E1E1E</color> <!-- Тёмный фон -->
+    <color name="black">#FFFFFFFF</color> <!-- Белый текст -->
+    <color name="white">#FF000000</color> <!-- Черный фон -->
+</resources>
