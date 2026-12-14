@@ -1,0 +1,127 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/nav_graph"
+    app:startDestination="@id/loginFragment">
+
+    <fragment
+        android:id="@+id/loginFragment"
+        android:name="com.example.hsk_app.LoginFragment"
+        android:label="Вход" >
+        <action
+            android:id="@+id/action_login_to_home"
+            app:destination="@id/homeFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/homeFragment"
+        android:name="com.example.hsk_app.HomeFragment"
+        android:label="Выбор уровня" >
+        <action
+            android:id="@+id/action_home_to_levelMenu"
+            app:destination="@id/levelMenuFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/levelMenuFragment"
+        android:name="com.example.hsk_app.LevelMenuFragment"
+        android:label="Меню уровня" >
+        <argument
+            android:name="hsk_level"
+            app:argType="integer"
+            android:defaultValue="1" />
+        <action
+            android:id="@+id/action_levelMenu_to_training"
+            app:destination="@id/trainingFragment" />
+        <action
+            android:id="@+id/action_levelMenu_to_rules"
+            app:destination="@id/rulesFragment" />
+        <action
+            android:id="@+id/action_levelMenu_to_progress"
+            app:destination="@id/progressFragment" />
+        <action
+            android:id="@+id/action_levelMenu_to_profile"
+            app:destination="@id/profileFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/trainingFragment"
+        android:name="com.example.hsk_app.ui.training.TrainingFragment"
+        android:label="Тренажер" >
+        <argument
+            android:name="hsk_level"
+            app:argType="integer"
+            android:defaultValue="1" />
+        <action
+            android:id="@+id/action_training_to_result"
+            app:destination="@id/trainingResultFragment" />
+        <!-- ДОБАВЛЕНО: Переход на управление словами -->
+        <action
+            android:id="@+id/action_training_to_manage"
+            app:destination="@id/manageWordsFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/rulesFragment"
+        android:name="com.example.hsk_app.RulesFragment"
+        android:label="Правила" >
+        <argument
+            android:name="hsk_level"
+            app:argType="integer"
+            android:defaultValue="1" />
+        <action
+            android:id="@+id/action_rules_to_detail"
+            app:destination="@id/ruleDetailFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/ruleDetailFragment"
+        android:name="com.example.hsk_app.RuleDetailFragment"
+        android:label="Детали правила" >
+        <argument android:name="rule_title" app:argType="string" />
+        <argument android:name="rule_explanation" app:argType="string" />
+        <argument android:name="rule_example" app:argType="string" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/progressFragment"
+        android:name="com.example.hsk_app.ProgressFragment"
+        android:label="Прогресс" >
+        <argument
+            android:name="hsk_level"
+            app:argType="integer"
+            android:defaultValue="1" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/profileFragment"
+        android:name="com.example.hsk_app.ProfileFragment"
+        android:label="Профиль" />
+
+    <fragment
+        android:id="@+id/trainingResultFragment"
+        android:name="com.example.hsk_app.TrainingResultFragment"
+        android:label="Результаты" >
+        <argument android:name="hsk_level" app:argType="integer" />
+        <argument android:name="learned_count" app:argType="integer" />
+        <argument android:name="repeat_count" app:argType="integer" />
+        <argument android:name="total_count" app:argType="integer" />
+        <action
+            android:id="@+id/action_result_to_home"
+            app:destination="@id/homeFragment"
+            app:popUpTo="@id/homeFragment"
+            app:popUpToInclusive="true" />
+    </fragment>
+
+    <!-- ДОБАВЛЕНО: Фрагмент управления словами -->
+    <fragment
+        android:id="@+id/manageWordsFragment"
+        android:name="com.example.hsk_app.ManageWordsFragment"
+        android:label="Управление словами" >
+        <argument
+            android:name="hsk_level"
+            app:argType="integer"
+            android:defaultValue="1" />
+    </fragment>
+
+</navigation>
